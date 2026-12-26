@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>06</Text>
+    </Box>
+
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#B4470F', letterSpacing: 1, marginTop: 37 }}>03 / 系统结构</Text>
+
+    <Box style={{ position: 'absolute', left: 60, top: 156, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Box style={{ width: 4, height: 15, background: '#B4470F' }} />
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3E4A57', letterSpacing: 1 }}>用户链路</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, top: 185, width: 330, height: 120, background: '#EDF2F9', border: '1px solid #D8E1EC', borderRadius: 8, padding: 20, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>微信小程序</Text>
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>6 个页面，WXML / WXSS / JS</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 390, top: 230, width: 85, height: 30, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, color: '#7F92A8' }}>→</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 475, top: 185, width: 330, height: 120, background: '#EDF2F9', border: '1px solid #D8E1EC', borderRadius: 8, padding: 20, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>云 SDK · 小程序端</Text>
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>登录换会话 · 数据库读写</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 805, top: 230, width: 85, height: 30, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, color: '#7F92A8' }}>→</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 890, top: 185, width: 330, height: 350, background: '#20364F', borderRadius: 8, padding: 24, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>云数据库</Text>
+        <Text style={{ fontSize: 14, color: '#B9C9DA', marginTop: 16, lineHeight: 1.6 }}>services　服务目录</Text>
+        <Text style={{ fontSize: 14, color: '#B9C9DA', marginTop: 6, lineHeight: 1.6 }}>orders　用户订单</Text>
+        <Text style={{ fontSize: 14, color: '#B9C9DA', marginTop: 6, lineHeight: 1.6 }}>行级策略：本人可见 · 管理员可读</Text>
+        <Box style={{ width: 282, height: 1, background: '#3A5570', marginTop: 18 }} />
+        <Text style={{ fontSize: 13, color: '#8FA9C1', marginTop: 14 }}>小程序与后台共用这一份</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, top: 386, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Box style={{ width: 4, height: 15, background: '#B4470F' }} />
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3E4A57', letterSpacing: 1 }}>运营链路</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, top: 415, width: 330, height: 120, background: '#EDF2F9', border: '1px solid #D8E1EC', borderRadius: 8, padding: 20, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>浏览器后台</Text>
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>静态页，无服务端、不用构建</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 390, top: 460, width: 85, height: 30, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, color: '#7F92A8' }}>→</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 475, top: 415, width: 330, height: 120, background: '#EDF2F9', border: '1px solid #D8E1EC', borderRadius: 8, padding: 20, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>云 SDK · 后台端</Text>
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>WorkBuddy 登录 · 同一套接口</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 805, top: 460, width: 85, height: 30, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, color: '#7F92A8' }}>→</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, top: 578, width: 1160, flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4470F' }}>结论</Text>
+        <Text style={{ fontSize: 15, color: '#3E4A57', lineHeight: 1.6 }}>两条链路汇到同一个库：小程序提交的订单，客服在后台登录后直接看到，不用再导一次数据。</Text>
+    </Box>
+</Slide>

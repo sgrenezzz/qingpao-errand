@@ -1,0 +1,58 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>03</Text>
+    </Box>
+
+    <Box style={{ width: '100%', height: 600 }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 1.6 }}>02 / 使用流程</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1F2B36', marginTop: 12, lineHeight: 1.2 }}>用户的一次下单会经过四步</Text>
+
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 40, height: 430 }}>
+            <Box style={{ width: 470, gap: 22 }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 16 }}>
+                    <Box style={{ width: 26, height: 26, border: '1px solid #E8551F', borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
+                        <Text style={{ fontSize: 13, color: '#B4470F', fontWeight: 'bold' }}>1</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.3 }}>选服务</Text>
+                        <Text style={{ fontSize: 16, color: '#5F7081', marginTop: 6, lineHeight: 1.5 }}>首页看起步价、服务说明与三步流程图</Text>
+                    </Box>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 16 }}>
+                    <Box style={{ width: 26, height: 26, border: '1px solid #E8551F', borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
+                        <Text style={{ fontSize: 13, color: '#B4470F', fontWeight: 'bold' }}>2</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.3 }}>填需求</Text>
+                        <Text style={{ fontSize: 16, color: '#5F7081', marginTop: 6, lineHeight: 1.5 }}>取件、送达地址，联系人、期望时间、需求说明</Text>
+                    </Box>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 16 }}>
+                    <Box style={{ width: 26, height: 26, border: '1px solid #E8551F', borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
+                        <Text style={{ fontSize: 13, color: '#B4470F', fontWeight: 'bold' }}>3</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.3 }}>地图选点</Text>
+                        <Text style={{ fontSize: 16, color: '#5F7081', marginTop: 6, lineHeight: 1.5 }}>两端各调一次微信地图选点，回填地址并存坐标</Text>
+                    </Box>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 16 }}>
+                    <Box style={{ width: 26, height: 26, border: '1px solid #E8551F', borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>
+                        <Text style={{ fontSize: 13, color: '#B4470F', fontWeight: 'bold' }}>4</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.3 }}>提交并跟踪</Text>
+                        <Text style={{ fontSize: 16, color: '#5F7081', marginTop: 6, lineHeight: 1.5 }}>订单列表按状态筛选，详情看时间线、导航，可取消</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 600, height: 420, background: '#EDF2F9', border: '1px dashed #D9C3B2', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+                <Text style={{ fontSize: 18, color: '#5F7081' }}>此处贴演示图</Text>
+                <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 10, textAlign: 'center', lineHeight: 1.6 }}>发布需求页 · 地图选点与改价</Text>
+                <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 4, textAlign: 'center', lineHeight: 1.6 }}>竖版手机截图，放进框内即可</Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,192 @@
+<view class="page detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">
+    <view class="skeleton hero-skeleton"></view>
+    <view class="skeleton card-skeleton"></view>
+    <view class="skeleton card-skeleton"></view>
+  </view>
+
+  <view class="error-card detail-error" wx:elif="{{error}}">
+    <view class="error-card-title">订单加载失败</view>
+    <view class="error-card-desc">{{error}}</view>
+    <button class="error-card-action" bindtap="retry" hover-class="btn-pressed">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="status-hero status-hero-{{order.statusTheme}}">
+      <view class="hero-ring hero-ring-one"></view>
+      <view class="hero-ring hero-ring-two"></view>
+      <view class="status-top">
+        <view class="order-no" bindtap="copyOrderNo">
+          <text>{{order.orderNo}}</text>
+          <text class="copy-label">复制</text>
+        </view>
+        <view class="status-label">{{order.statusLabel}}</view>
+      </view>
+      <view class="status-main">
+        <view class="status-icon">{{order.statusIcon}}</view>
+        <view class="status-copy">
+          <view class="status-title">{{order.statusTitle}}</view>
+          <view class="status-desc">{{order.statusDesc}}</view>
+        </view>
+      </view>
+      <view class="status-meta">
+        <view class="status-chip">{{order.expectedTime}}</view>
+        <view class="status-chip">预估 ¥{{order.amountText}}</view>
+      </view>
+      <view class="status-foot">
+        <text>下单于 {{order.createdAtFullText}}</text>
+        <text wx:if="{{order.runnerName}}">跑腿员 {{order.runnerName}}</text>
+        <text wx:else>客服人工派单</text>
+      </view>
+    </view>
+
+    <view class="runner-card" wx:if="{{order.runnerName}}">
+      <view class="runner-avatar">跑</view>
+      <view class="runner-copy">
+        <view class="runner-label">你的跑腿员</view>
+        <view class="runner-name">{{order.runnerName}}</view>
+      </view>
+      <button class="call-button" bindtap="callRunner" hover-class="btn-pressed">
+        <text class="call-icon">电</text>
+        <text>拨打电话</text>
+      </button>
+    </view>
+
+    <view class="detail-card">
+      <view class="card-head">
+        <view class="card-title">跑腿信息</view>
+        <view class="service-pill">{{order.serviceName}}</view>
+      </view>
+
+      <view class="route-panel">
+        <view class="route-row">
+          <view class="route-axis">
+            <view class="route-dot route-pick-dot"></view>
+            <view class="route-line"></view>
+          </view>
+          <view class="route-copy">
+            <text class="route-label">起点 / 取件地址</text>
+            <text class="route-address">{{order.pickupAddress}}</text>
+          </view>
+        </view>
+        <view class="route-row">
+          <view class="route-axis">
+            <view class="route-dot route-deliver-dot"></view>
+          </view>
+          <view class="route-copy">
+            <text class="route-label">终点 / 送达地址</text>
+            <text class="route-address">{{order.deliveryAddress}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">期望时间</text>
+        <text class="info-value">{{order.expectedTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系人</text>
+        <text class="info-value">{{order.contactName}} · {{order.contactPhone}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">服务费用</text>
+        <text class="info-value info-price">¥{{order.amountText}} 起</text>
+      </view>
+    </view>
+
+    <view class="detail-card" wx:if="{{hasRoute}}">
+      <view class="card-head">
+        <view class="card-title">地图位置</view>
+        <view class="card-hint">可点按钮导航</view>
+      </view>
+      <map
+        class="detail-map"
+        latitude="{{mapCenter.latitude}}"
+        longitude="{{mapCenter.longitude}}"
+        scale="15"
+        markers="{{mapMarkers}}"
+        polyline="{{mapPolyline}}"
+        include-points="{{mapPoints}}"
+        show-location
+      ></map>
+      <view class="map-actions">
+        <button
+          class="map-button"
+          wx:if="{{hasPickupPoint}}"
+          data-type="pickup"
+          bindtap="openLocation"
+          hover-class="btn-pressed"
+        >查看取件点</button>
+        <button
+          class="map-button"
+          wx:if="{{hasDeliveryPoint}}"
+          data-type="delivery"
+          bindtap="openLocation"
+          hover-class="btn-pressed"
+        >查看送达点</button>
+      </view>
+      <view class="map-note">路线为两点直线示意，实际路线由跑腿员安排。</view>
+    </view>
+
+    <view class="detail-card">
+      <view class="card-head">
+        <view class="card-title">需求说明</view>
+      </view>
+      <view class="description-box">{{order.description}}</view>
+      <view class="note-row" wx:if="{{order.note}}">
+        <text class="note-label">备注</text>
+        <text class="note-value">{{order.note}}</text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="card-head">
+        <view class="card-title">订单进度</view>
+        <view class="card-hint">下拉可刷新</view>
+      </view>
+      <view class="timeline">
+        <view
+          class="timeline-item {{item.done ? 'is-done' : ''}} {{item.current ? 'is-current' : ''}} {{item.canceled ? 'is-canceled' : ''}}"
+          wx:for="{{timeline}}"
+          wx:key="key"
+        >
+          <view class="timeline-axis">
+            <view class="timeline-dot"></view>
+            <view class="timeline-line" wx:if="{{!item.last}}"></view>
+          </view>
+          <view class="timeline-copy">
+            <view class="timeline-title-row">
+              <text class="timeline-title">{{item.title}}</text>
+              <text class="timeline-tag" wx:if="{{item.current}}">当前</text>
+            </view>
+            <text class="timeline-time">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-actions">
+      <button class="action-button action-danger" wx:if="{{cancelable}}" bindtap="cancelOrder" hover-class="btn-pressed">
+        取消订单
+      </button>
+      <button class="action-button action-support" bindtap="contactSupport" hover-class="btn-pressed">
+        联系客服
+      </button>
+      <button
+        class="action-button action-primary"
+        wx:if="{{order.status === 'completed' || order.status === 'canceled'}}"
+        bindtap="goCreate"
+        hover-class="btn-pressed"
+      >
+        再下一次单
+      </button>
+    </view>
+
+    <view class="detail-help" bindtap="contactSupport">
+      <text>遇到问题？随时联系客服</text>
+      <text class="help-arrow">›</text>
+    </view>
+
+    <view class="detail-footer">轻跑 · 让生活轻一点</view>
+  </block>
+</view>

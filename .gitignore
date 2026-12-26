@@ -1,0 +1,28 @@
+# Runtime data
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Environment and logs
+.env
+.env.local
+*.log
+
+# Dependencies
+node_modules/
+
+# WeChat DevTools local settings
+project.private.config.json
+miniprogram/.wechat/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy local workspace data
+.workbuddy/
+.wbapp_*.genie

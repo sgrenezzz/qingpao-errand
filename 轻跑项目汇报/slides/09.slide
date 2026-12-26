@@ -1,0 +1,33 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+
+    <Box style={{ width: '100%', height: 600, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 2 }}>07 / 收尾</Text>
+
+        <Box style={{ width: 900 }}>
+            <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.18 }}>从一句需求，到能跑通的小程序</Text>
+            <Text style={{ fontSize: 20, color: '#4E6072', marginTop: 24, lineHeight: 1.6 }}>6 个小程序页面　·　32 项接口测试　·　2 个端的数据各自跑通</Text>
+        </Box>
+
+        <Box>
+            <Box style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+                <Box style={{ flex: 1.3 }}>
+                    <Text style={{ fontSize: 15, color: '#B4470F', fontWeight: 'bold' }}>01</Text>
+                    <Text style={{ fontSize: 17, color: '#3B4855', marginTop: 8, lineHeight: 1.65 }}>先让主流程跑通，支付、订阅消息这些重活留到后面补。</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 15, color: '#B4470F', fontWeight: 'bold' }}>02</Text>
+                    <Text style={{ fontSize: 17, color: '#3B4855', marginTop: 8, lineHeight: 1.65 }}>订单归属交给数据库策略，前端不参数据，越权就读不到。</Text>
+                </Box>
+                <Box style={{ flex: 0.9 }}>
+                    <Text style={{ fontSize: 15, color: '#B4470F', fontWeight: 'bold' }}>03</Text>
+                    <Text style={{ fontSize: 17, color: '#3B4855', marginTop: 8, lineHeight: 1.65 }}>提需求时说清「不要什么」，返工最少。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 48 }}>
+                <Text style={{ fontSize: 16, color: '#5C6F82' }}>轻跑 · 同城跑腿　项目汇报　2026.12</Text>
+                <Text style={{ fontSize: 28, color: '#1F2B36', fontWeight: 'bold', letterSpacing: 2 }}>Q & A</Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

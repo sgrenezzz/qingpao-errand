@@ -1,0 +1,378 @@
+.profile-page {
+  padding: 22rpx 28rpx 48rpx;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 195, 164, 0.16), transparent 26%),
+    #f5f6f8;
+}
+
+.profile-heading {
+  padding: 12rpx 4rpx 24rpx;
+}
+
+.profile-title {
+  color: #1d2837;
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+}
+
+.profile-sub {
+  margin-top: 7rpx;
+  color: #98a0ad;
+  font-size: 22rpx;
+}
+
+.profile-hero {
+  position: relative;
+  padding: 32rpx 30rpx 26rpx;
+  overflow: hidden;
+  color: #ffffff;
+  border-radius: 34rpx;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(255, 125, 66, 0.27), transparent 36%),
+    linear-gradient(140deg, #2a3442 0%, #151e29 100%);
+  box-shadow: 0 18rpx 40rpx rgba(23, 32, 45, 0.14);
+}
+
+.profile-ring {
+  position: absolute;
+  border: 1rpx solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+}
+
+.profile-ring-one {
+  right: -80rpx;
+  top: -130rpx;
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.profile-ring-two {
+  right: 10rpx;
+  top: -60rpx;
+  width: 170rpx;
+  height: 170rpx;
+}
+
+.profile-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  display: flex;
+  width: 108rpx;
+  height: 108rpx;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 44rpx;
+  font-weight: 700;
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 34rpx;
+  background: linear-gradient(145deg, #ff9664 0%, #ff5b2e 100%);
+  box-shadow: 0 12rpx 24rpx rgba(255, 91, 46, 0.24);
+}
+
+.profile-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 22rpx;
+  flex-direction: column;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.profile-name {
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 750;
+}
+
+.profile-badge {
+  margin-left: 12rpx;
+  padding: 4rpx 11rpx;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.profile-id {
+  display: flex;
+  margin-top: 9rpx;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 18rpx;
+}
+
+.profile-id-copy {
+  margin-left: 9rpx;
+  padding: 2rpx 8rpx;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.11);
+  border-radius: 6rpx;
+}
+
+.profile-main-guest {
+  cursor: pointer;
+}
+
+.profile-phone {
+  margin-top: 6rpx;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 18rpx;
+}
+
+.profile-login-hint {
+  color: rgba(255, 205, 175, 0.82);
+}
+
+.profile-tip {
+  position: relative;
+  z-index: 1;
+  margin-top: 28rpx;
+  padding-top: 20rpx;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.stats-card {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 26rpx 0;
+  align-items: center;
+  border: 1rpx solid #edf0f4;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 26rpx rgba(31, 41, 55, 0.035);
+}
+
+.stats-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-direction: column;
+}
+
+.stats-value {
+  color: #263243;
+  font-size: 38rpx;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1rpx;
+}
+
+.stats-warning {
+  color: #d98519;
+}
+
+.stats-active {
+  color: #ff6130;
+}
+
+.stats-success {
+  color: #1f9d68;
+}
+
+.stats-label {
+  margin-top: 6rpx;
+  color: #99a1ae;
+  font-size: 18rpx;
+}
+
+.stats-divider {
+  width: 1rpx;
+  height: 42rpx;
+  background: #eef1f4;
+}
+
+.stats-error {
+  display: flex;
+  margin-top: 12rpx;
+  padding: 14rpx 18rpx;
+  align-items: center;
+  justify-content: space-between;
+  color: #b37327;
+  font-size: 18rpx;
+  border: 1rpx solid #f4e6d2;
+  border-radius: 14rpx;
+  background: #fffaf3;
+}
+
+.stats-retry {
+  padding: 4rpx 12rpx;
+  color: #e27626;
+  font-weight: 600;
+  border: 1rpx solid #f0d8c0;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.menu-card {
+  margin-top: 20rpx;
+  padding: 4rpx 26rpx;
+  border: 1rpx solid #edf0f4;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 28rpx rgba(31, 41, 55, 0.03);
+}
+
+.menu-row {
+  display: flex;
+  padding: 24rpx 2rpx;
+  align-items: center;
+  border-radius: 16rpx;
+  transition: opacity 0.16s ease;
+}
+
+.menu-row-pressed {
+  opacity: 0.7;
+}
+
+.menu-icon {
+  display: flex;
+  width: 62rpx;
+  height: 62rpx;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 22rpx;
+  font-weight: 650;
+  border-radius: 18rpx;
+}
+
+.menu-icon-order {
+  color: #ef5e2b;
+  background: #fff0e8;
+}
+
+.menu-icon-support {
+  color: #2b8fca;
+  background: #eaf6fd;
+}
+
+.menu-icon-info {
+  color: #b18325;
+  background: #fdf6e6;
+}
+
+.menu-icon-about {
+  color: #4c8a71;
+  background: #ebf7f1;
+}
+
+.menu-icon-price {
+  color: #d98219;
+  background: #fff4e3;
+}
+
+.menu-icon-account {
+  color: #6b7280;
+  background: #f0f2f5;
+}
+
+.menu-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 18rpx;
+  flex: 1;
+  flex-direction: column;
+}
+
+.menu-title {
+  color: #354151;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.menu-desc {
+  margin-top: 5rpx;
+  color: #a3aab5;
+  font-size: 18rpx;
+}
+
+.menu-arrow {
+  margin-left: 12rpx;
+  color: #c1c7d0;
+  font-size: 32rpx;
+}
+
+.menu-line {
+  height: 1rpx;
+  margin-left: 80rpx;
+  background: #f1f3f6;
+}
+
+.promise-card {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 24rpx 26rpx;
+  align-items: center;
+  border: 1rpx solid #f4eadf;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #fffaf5 0%, #fff6ef 100%);
+}
+
+.promise-mark {
+  display: flex;
+  width: 58rpx;
+  height: 58rpx;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #e56736;
+  font-size: 23rpx;
+  font-weight: 700;
+  border-radius: 18rpx;
+  background: #ffe9da;
+}
+
+.promise-copy {
+  display: flex;
+  margin-left: 16rpx;
+  flex-direction: column;
+}
+
+.promise-title {
+  color: #5a4639;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.promise-desc {
+  margin-top: 5rpx;
+  color: #a98d79;
+  font-size: 18rpx;
+}
+
+.profile-foot {
+  margin-top: 44rpx;
+  padding-bottom: 20rpx;
+  text-align: center;
+}
+
+.profile-brand {
+  color: #aeb5c0;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.profile-slogan {
+  margin-top: 7rpx;
+  color: #c0c6ce;
+  font-size: 17rpx;
+  letter-spacing: 1rpx;
+}

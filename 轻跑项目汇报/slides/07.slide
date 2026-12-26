@@ -1,0 +1,56 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>07</Text>
+    </Box>
+
+    <Box style={{ width: '100%', height: 600 }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 1.6 }}>05 / 和 AI 的协作方式</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1F2B36', marginTop: 12, lineHeight: 1.2 }}>几条真正起作用的提示词</Text>
+
+        <Box style={{ gap: 16, marginTop: 28 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 20 }}>
+                <Box style={{ width: 132, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4470F' }}>01 起点</Text>
+                    <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 4 }}>交代项目与目标</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#EDF2F9', padding: 16, borderLeft: '2px solid #E8551F' }}>
+                    <Text style={{ fontSize: 17, color: '#1F2B36', lineHeight: 1.6 }}>「这是我做的跑腿小程序，我需要连上微信小程序。」</Text>
+                </Box>
+                <Box style={{ width: 280, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 14, color: '#5F7081', lineHeight: 1.6 }}>先让它读懂已有代码，再谈怎么接，省掉一轮来回解释。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 20 }}>
+                <Box style={{ width: 132, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4470F' }}>02 加功能</Text>
+                    <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 4 }}>编号 + 否定项</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#EDF2F9', padding: 16, borderLeft: '2px solid #E8551F' }}>
+                    <Text style={{ fontSize: 17, color: '#1F2B36', lineHeight: 1.6 }}>「1. 小程序要能连接上地图，可以查看位置。2. 要能连上后端。3. 价格要在发布需求的界面可以修改，而不是加一个服务价格管理。」</Text>
+                </Box>
+                <Box style={{ width: 280, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 14, color: '#5F7081', lineHeight: 1.6 }}>编号让三条需求互不吞并；「而不是」直接否掉它会自作主张加的页面。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 20 }}>
+                <Box style={{ width: 132, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4470F' }}>03 接云</Text>
+                    <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 4 }}>带上验收标准</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#EDF2F9', padding: 16, borderLeft: '2px solid #E8551F' }}>
+                    <Text style={{ fontSize: 17, color: '#1F2B36', lineHeight: 1.6 }}>「请为应用『轻跑同城跑腿』开启云服务，完成现有代码的云服务接入，并验证可用。」</Text>
+                </Box>
+                <Box style={{ width: 280, paddingTop: 2 }}>
+                    <Text style={{ fontSize: 14, color: '#5F7081', lineHeight: 1.6 }}>「验证可用」这四个字，换来的是它自己跑真实读写、把失败原因也一起带回来。</Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box style={{ height: 64, background: '#B4470F', paddingLeft: 28, paddingRight: 28, flexDirection: 'row', alignItems: 'center', marginTop: 24 }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF', lineHeight: 1.4 }}><span style={{ fontWeight: 'bold' }}>结论：</span>写清目标、约束和验收标准，比把提示词写长更有用。</Text>
+        </Box>
+    </Box>
+</Slide>

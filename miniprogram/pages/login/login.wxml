@@ -1,0 +1,118 @@
+<view class="page login-page">
+  <view class="login-glow login-glow-one"></view>
+  <view class="login-glow login-glow-two"></view>
+
+  <view class="login-head">
+    <view class="brand-mark">轻</view>
+    <view class="brand-word">轻跑<small>QINGPAO</small></view>
+  </view>
+
+  <view class="login-hero">
+    <view class="hero-eyebrow">账号中心</view>
+    <view class="hero-title">{{cloudMode ? '微信一键登录' : (mode === 'login' ? '欢迎回来' : '创建你的账号')}}</view>
+    <view class="hero-sub">{{cloudMode ? '用当前微信身份登录，下单、查进度，订单跟着账号走' : (mode === 'login' ? '登录后下单、查进度，订单跟随账号不丢失' : '注册只需要手机号，下单和进度都能跟着账号走')}}</view>
+  </view>
+
+  <view class="login-card" wx:if="{{cloudMode}}">
+    <view class="cloud-tag">
+      <text class="cloud-dot"></text>
+      <text>{{dataSourceLabel}}已连接</text>
+    </view>
+    <view class="form-title">登录即创建账号</view>
+    <view class="form-sub">首次登录会自动为你创建账号，订单与价格数据保存在云端，换手机也能看到</view>
+
+    <view class="form-error" wx:if="{{error}}">{{error}}</view>
+
+    <button class="submit-button" bindtap="submit" disabled="{{submitting}}" hover-class="btn-pressed">
+      {{submitting ? '正在登录…' : '微信一键登录'}}
+    </button>
+
+    <view class="switch-row" bindtap="goBack" hover-class="btn-pressed">
+      <text>先随便看看</text>
+      <text class="switch-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="login-card" wx:else>
+    <view class="form-title">{{mode === 'login' ? '账号登录' : '手机号注册'}}</view>
+    <view class="form-sub">{{mode === 'login' ? '还没有账号？点下方「注册新账号」' : '已有账号？点下方「返回登录」'}}</view>
+
+    <view class="field-group">
+      <view class="field-label">手机号</view>
+      <view class="field-input">
+        <text class="field-prefix">+86</text>
+        <input
+          type="number"
+          maxlength="11"
+          value="{{phone}}"
+          placeholder="请输入 11 位手机号"
+          placeholder-class="field-placeholder"
+          data-field="phone"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="field-group" wx:if="{{mode === 'register'}}">
+      <view class="field-label">昵称 <text class="field-optional">选填</text></view>
+      <view class="field-input">
+        <input
+          maxlength="20"
+          value="{{nickname}}"
+          placeholder="怎么称呼你"
+          placeholder-class="field-placeholder"
+          data-field="nickname"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="field-group">
+      <view class="field-label">密码</view>
+      <view class="field-input">
+        <input
+          password="{{true}}"
+          maxlength="32"
+          value="{{password}}"
+          placeholder="6 - 32 位密码"
+          placeholder-class="field-placeholder"
+          data-field="password"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="field-group" wx:if="{{mode === 'register'}}">
+      <view class="field-label">确认密码</view>
+      <view class="field-input">
+        <input
+          password="{{true}}"
+          maxlength="32"
+          value="{{confirmPassword}}"
+          placeholder="再输入一次密码"
+          placeholder-class="field-placeholder"
+          data-field="confirmPassword"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="form-error" wx:if="{{error}}">{{error}}</view>
+
+    <button class="submit-button" bindtap="submit" disabled="{{submitting}}" hover-class="btn-pressed">
+      {{submitting ? '请稍候…' : (mode === 'login' ? '登录' : '注册并登录')}}
+    </button>
+
+    <view class="switch-row" bindtap="switchMode" hover-class="btn-pressed">
+      <text>{{mode === 'login' ? '注册新账号' : '返回登录'}}</text>
+      <text class="switch-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="login-tip" wx:if="{{demoMode}}">
+    <view class="tip-title">演示模式</view>
+    <view class="tip-desc">账号、订单和价格保存在本机，换设备或删除小程序后不会保留。云服务恢复后会自动切换到云端账号。</view>
+  </view>
+
+  <view class="login-foot">轻跑 · 让生活轻一点</view>
+</view>

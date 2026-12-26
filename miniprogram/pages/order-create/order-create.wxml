@@ -1,0 +1,307 @@
+<view class="page create-page">
+  <view class="page-head">
+    <view class="page-kicker">NEW REQUEST</view>
+    <view class="page-title">把需求告诉我们</view>
+    <view class="page-sub">填写清楚一点，跑腿员能更快出发</view>
+  </view>
+
+  <view class="form-card service-picker-card">
+    <view class="block-head">
+      <view class="block-title">选择服务<text class="required">*</text></view>
+      <view class="block-note">可随时更换</view>
+    </view>
+
+    <view class="service-loading" wx:if="{{loadingServices}}">
+      <view class="option-skeleton skeleton" wx:for="{{[1, 2, 3]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="inline-error" wx:elif="{{loadError}}">
+      <text>{{loadError}}</text>
+      <button bindtap="loadServices" hover-class="btn-pressed">重新加载</button>
+    </view>
+
+    <block wx:else>
+      <scroll-view
+        class="service-scroller"
+        scroll-x
+        scroll-with-animation
+        scroll-into-view="{{serviceScrollInto}}"
+      >
+        <view class="service-options">
+          <view
+            class="service-option {{selectedServiceId === item.id ? 'is-active' : ''}}"
+            wx:for="{{services}}"
+            wx:key="id"
+            id="service-{{item.id}}"
+            data-id="{{item.id}}"
+            bindtap="selectService"
+            hover-class="option-pressed"
+          >
+            <view class="option-icon" style="background: {{item.color}};">{{item.icon}}</view>
+            <text class="option-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="selected-summary" wx:if="{{selectedService}}">
+        <view class="summary-icon" style="background: {{selectedService.color}};">{{selectedService.icon}}</view>
+        <view class="summary-copy">
+          <view class="summary-name-row">
+            <text class="summary-name">{{selectedService.name}}</text>
+            <text class="summary-tag" wx:if="{{selectedService.badge}}">{{selectedService.badge}}</text>
+          </view>
+          <text class="summary-desc">{{selectedService.subtitle}}</text>
+        </view>
+        <view class="summary-price">
+          <text class="summary-currency">¥</text>{{selectedService.priceText}}
+          <text class="summary-unit">起</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="form-card">
+    <view class="block-head">
+      <view class="block-title">跑腿信息</view>
+      <view class="block-note">带 * 为必填</view>
+    </view>
+
+    <view class="field-group">
+      <view class="field-label">跑腿路线<text class="required">*</text></view>
+      <view class="address-card">
+        <view class="address-row">
+          <view class="address-marker">
+            <view class="marker-dot marker-start"></view>
+            <view class="marker-line"></view>
+          </view>
+          <view class="address-content">
+            <text class="address-label">起点 / 取件地址</text>
+            <input
+              class="address-input"
+              value="{{form.pickupAddress}}"
+              data-field="pickupAddress"
+              bindinput="onInput"
+              maxlength="100"
+              placeholder="例如：阳光花园 3 栋楼下菜鸟驿站"
+              placeholder-class="input-placeholder"
+            />
+            <view class="address-tools">
+              <view class="address-tool address-tool-primary" data-type="pickup" catchtap="chooseLocation" hover-class="tool-pressed">
+                <text class="tool-icon">图</text>
+                <text>地图选点</text>
+              </view>
+              <view class="address-tool" wx:if="{{pickupLocation}}" data-type="pickup" catchtap="openLocation" hover-class="tool-pressed">查看位置</view>
+              <view class="address-tool address-tool-muted" wx:if="{{pickupLocation}}" data-type="pickup" catchtap="clearLocation" hover-class="tool-pressed">清除</view>
+            </view>
+            <view class="address-picked" wx:if="{{pickupLocation}}">
+              已定位 · {{pickupLocation.name || pickupLocation.address}}
+            </view>
+          </view>
+        </view>
+        <view class="address-divider"></view>
+        <view class="address-row">
+          <view class="address-marker">
+            <view class="marker-dot marker-end"></view>
+          </view>
+          <view class="address-content">
+            <text class="address-label">终点 / 送达地址</text>
+            <input
+              class="address-input"
+              value="{{form.deliveryAddress}}"
+              data-field="deliveryAddress"
+              bindinput="onInput"
+              maxlength="100"
+              placeholder="例如：创意园 2 栋 602 前台"
+              placeholder-class="input-placeholder"
+            />
+            <view class="address-tools">
+              <view class="address-tool address-tool-primary" data-type="delivery" catchtap="chooseLocation" hover-class="tool-pressed">
+                <text class="tool-icon">图</text>
+                <text>地图选点</text>
+              </view>
+              <view class="address-tool" wx:if="{{deliveryLocation}}" data-type="delivery" catchtap="openLocation" hover-class="tool-pressed">查看位置</view>
+              <view class="address-tool address-tool-muted" wx:if="{{deliveryLocation}}" data-type="delivery" catchtap="clearLocation" hover-class="tool-pressed">清除</view>
+            </view>
+            <view class="address-picked" wx:if="{{deliveryLocation}}">
+              已定位 · {{deliveryLocation.name || deliveryLocation.address}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="route-map-card" wx:if="{{showRouteMap}}">
+      <map
+        class="route-map"
+        latitude="{{mapCenter.latitude}}"
+        longitude="{{mapCenter.longitude}}"
+        scale="15"
+        markers="{{mapMarkers}}"
+        polyline="{{mapPolyline}}"
+        include-points="{{mapPoints}}"
+        show-location
+      ></map>
+      <view class="route-map-foot">
+        <text class="route-map-hint">两点之间的直线示意，实际路线由跑腿员安排</text>
+        <text class="route-map-link" bindtap="openFullRoute">地图查看 ›</text>
+      </view>
+    </view>
+    <view class="route-map-tip" wx:else>点「地图选点」直接在地图上定位，也可以手动填写地址。</view>
+
+    <view class="field">
+      <view class="field-label">联系人<text class="required">*</text></view>
+      <view class="input-box">
+        <text class="input-prefix">人</text>
+        <input
+          value="{{form.contactName}}"
+          data-field="contactName"
+          bindinput="onInput"
+          maxlength="20"
+          placeholder="怎么称呼你"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">手机号<text class="required">*</text></view>
+      <view class="input-box">
+        <text class="input-prefix">电</text>
+        <input
+          type="number"
+          value="{{form.contactPhone}}"
+          data-field="contactPhone"
+          bindinput="onInput"
+          maxlength="11"
+          placeholder="用于跑腿员与你联系"
+          placeholder-class="input-placeholder"
+        />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">期望时间<text class="required">*</text></view>
+      <picker mode="selector" range="{{timeOptions}}" value="{{timeIndex}}" bindchange="onTimeChange">
+        <view class="select-box">
+          <text>{{timeOptions[timeIndex]}}</text>
+          <text class="select-chevron">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-head">
+        <view class="field-label">需求说明<text class="required">*</text></view>
+        <text class="field-count">{{form.description.length}}/300</text>
+      </view>
+      <textarea
+        class="description-input"
+        value="{{form.description}}"
+        data-field="description"
+        bindinput="onInput"
+        maxlength="300"
+        auto-height
+        placeholder="{{descriptionPlaceholder}}"
+        placeholder-class="textarea-placeholder"
+      ></textarea>
+    </view>
+
+    <view class="field field-last">
+      <view class="field-head">
+        <view class="field-label">备注</view>
+        <text class="field-count">{{form.note.length}}/200</text>
+      </view>
+      <input
+        class="note-input"
+        value="{{form.note}}"
+        data-field="note"
+        bindinput="onInput"
+        maxlength="200"
+        placeholder="选填，例如：到楼下打电话、需要开发票"
+        placeholder-class="input-placeholder"
+      />
+    </view>
+  </view>
+
+  <view class="quote-card">
+    <view class="price-head">
+      <view class="price-head-copy">
+        <view class="price-title">服务起步价<text class="price-editable">可直接修改</text></view>
+        <view class="price-sub">{{canEditPrice ? '改完点保存，新订单立即按新价格计算' : '登录后可以在这里直接调整价格'}}</view>
+      </view>
+      <view class="price-state" wx:if="{{priceDirty}}">未保存</view>
+      <view class="price-state price-state-ok" wx:else>已生效</view>
+    </view>
+
+    <view class="price-editor" wx:if="{{selectedService}}">
+      <view
+        class="price-step"
+        data-step="-1"
+        bindtap="stepPrice"
+        hover-class="price-step-pressed"
+      >−</view>
+      <view class="price-input-box {{canEditPrice ? '' : 'is-locked'}}">
+        <text class="price-currency">¥</text>
+        <input
+          class="price-input"
+          type="digit"
+          value="{{priceInput}}"
+          bindinput="onPriceInput"
+          disabled="{{!canEditPrice}}"
+          placeholder="0"
+          placeholder-class="input-placeholder"
+        />
+        <text class="price-unit">{{selectedService.name}} 起</text>
+      </view>
+      <view
+        class="price-step"
+        data-step="1"
+        bindtap="stepPrice"
+        hover-class="price-step-pressed"
+      >+</view>
+    </view>
+
+    <view class="price-actions" wx:if="{{priceDirty}}">
+      <button
+        class="price-save"
+        bindtap="savePrice"
+        loading="{{savingPrice}}"
+        disabled="{{savingPrice}}"
+        hover-class="btn-pressed"
+      >{{savingPrice ? '保存中' : '保存价格'}}</button>
+      <view class="price-reset" bindtap="resetPrice">撤销修改</view>
+    </view>
+    <view class="price-hint" wx:elif="{{canEditPrice}}">价格为该服务的统一起步价，改动会影响所有新订单，历史订单金额不变。</view>
+    <view class="price-hint price-hint-login" wx:else>
+      <text bindtap="promptPriceLogin">登录后可改价 ›</text>
+    </view>
+
+    <view class="quote-divider"></view>
+    <view class="quote-desc">实际费用根据距离、物品大小、垫付金额等确认，不会额外加价。</view>
+  </view>
+
+  <view class="safety-note">
+    <view class="note-mark">!</view>
+    <view class="note-copy">提交后客服会尽快联系你确认需求，请保持电话畅通。</view>
+  </view>
+
+  <view class="submit-placeholder"></view>
+
+  <view class="submit-bar">
+    <view class="submit-info">
+      <text class="submit-label">预估起步价</text>
+      <view class="submit-price">
+        <text class="submit-currency">¥</text>{{selectedService ? selectedService.priceText : '--'}}<text class="submit-unit">起</text>
+      </view>
+    </view>
+    <button
+      class="submit-button"
+      bindtap="submitOrder"
+      loading="{{submitting}}"
+      disabled="{{submitting || loadingServices || !selectedService}}"
+      hover-class="submit-pressed"
+    >
+      {{submitting ? '正在提交' : '提交需求'}}
+    </button>
+  </view>
+</view>

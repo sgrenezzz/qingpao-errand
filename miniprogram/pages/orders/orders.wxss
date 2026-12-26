@@ -1,0 +1,392 @@
+.orders-page {
+  padding: 22rpx 28rpx 50rpx;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 195, 164, 0.16), transparent 26%),
+    #f5f6f8;
+}
+
+.orders-heading {
+  display: flex;
+  padding: 12rpx 4rpx 24rpx;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.orders-title {
+  color: #1d2837;
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+}
+
+.orders-sub {
+  margin-top: 7rpx;
+  color: #98a0ad;
+  font-size: 22rpx;
+}
+
+.refresh-hint {
+  margin-bottom: 5rpx;
+  color: #b1b8c2;
+  font-size: 18rpx;
+}
+
+.summary-card {
+  display: flex;
+  padding: 24rpx 8rpx;
+  align-items: center;
+  border: 1rpx solid #edf0f4;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 26rpx rgba(31, 41, 55, 0.035);
+}
+
+.summary-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-direction: column;
+}
+
+.summary-value {
+  font-size: 40rpx;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1rpx;
+}
+
+.summary-warning {
+  color: #d98519;
+}
+
+.summary-active {
+  color: #ff6130;
+}
+
+.summary-success {
+  color: #1f9d68;
+}
+
+.summary-label {
+  margin-top: 6rpx;
+  color: #99a1ae;
+  font-size: 19rpx;
+}
+
+.summary-divider {
+  width: 1rpx;
+  height: 44rpx;
+  background: #eef1f4;
+}
+
+.tab-scroller {
+  width: 100%;
+  margin: 28rpx 0 20rpx;
+  white-space: nowrap;
+}
+
+.tab-scroller::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 5rpx;
+  border-radius: 20rpx;
+  background: rgba(233, 237, 242, 0.82);
+}
+
+.tab {
+  display: flex;
+  height: 62rpx;
+  padding: 0 22rpx;
+  align-items: center;
+  justify-content: center;
+  color: #7f8998;
+  font-size: 22rpx;
+  white-space: nowrap;
+  border-radius: 16rpx;
+  transition: all 0.18s ease;
+}
+
+.tab.is-active {
+  color: #263243;
+  font-weight: 650;
+  background: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(31, 41, 55, 0.07);
+}
+
+.tab-count {
+  display: flex;
+  min-width: 28rpx;
+  height: 28rpx;
+  margin-left: 6rpx;
+  padding: 0 6rpx;
+  align-items: center;
+  justify-content: center;
+  color: #9aa2af;
+  font-size: 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.tab.is-active .tab-count {
+  color: #f05b2a;
+  background: #fff1ea;
+}
+
+.orders-loading {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-skeleton {
+  height: 274rpx;
+  margin-bottom: 18rpx;
+  border-radius: 28rpx;
+}
+
+.orders-error {
+  margin-top: 12rpx;
+}
+
+.order-card {
+  margin-bottom: 18rpx;
+  padding: 26rpx;
+  border: 1rpx solid #edf0f4;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 28rpx rgba(31, 41, 55, 0.035);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.order-card-pressed {
+  opacity: 0.88;
+  transform: scale(0.988);
+}
+
+.order-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.service-lockup {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.service-icon {
+  display: flex;
+  width: 70rpx;
+  height: 70rpx;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  border-radius: 20rpx;
+}
+
+.service-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 16rpx;
+  flex-direction: column;
+}
+
+.service-name {
+  color: #2c3848;
+  font-size: 27rpx;
+  font-weight: 650;
+}
+
+.service-time {
+  max-width: 430rpx;
+  margin-top: 5rpx;
+  overflow: hidden;
+  color: #a1a9b5;
+  font-size: 18rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  height: 40rpx;
+  margin-left: 12rpx;
+  padding: 0 14rpx;
+  align-items: center;
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  font-weight: 600;
+  border-radius: 999rpx;
+}
+
+.status-badge::before {
+  width: 7rpx;
+  height: 7rpx;
+  margin-right: 7rpx;
+  content: "";
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pending {
+  color: #d98519;
+  background: #fff5e6;
+}
+
+.status-assigned {
+  color: #3f7ed3;
+  background: #edf5ff;
+}
+
+.status-running {
+  color: #ef5c2a;
+  background: #fff1e9;
+}
+
+.status-completed {
+  color: #1f9d68;
+  background: #eaf8f2;
+}
+
+.status-canceled {
+  color: #939ba7;
+  background: #f2f4f6;
+}
+
+.order-route {
+  margin-top: 22rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  background: #f8f9fb;
+}
+
+.route-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.route-mark {
+  display: flex;
+  width: 34rpx;
+  height: 34rpx;
+  margin-top: 1rpx;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 16rpx;
+  font-weight: 600;
+  border-radius: 10rpx;
+}
+
+.route-pick {
+  background: #ff8254;
+}
+
+.route-deliver {
+  background: #5b9be8;
+}
+
+.route-text {
+  display: -webkit-box;
+  margin-left: 13rpx;
+  overflow: hidden;
+  color: #5d6776;
+  font-size: 22rpx;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.route-line {
+  width: 2rpx;
+  height: 20rpx;
+  margin: 4rpx 0 4rpx 16rpx;
+  background: repeating-linear-gradient(to bottom, #d8dee7 0 4rpx, transparent 4rpx 8rpx);
+}
+
+.runner-strip {
+  display: flex;
+  margin-top: 16rpx;
+  padding: 12rpx 16rpx;
+  align-items: center;
+  border-radius: 16rpx;
+  background: #fffbf7;
+}
+
+.runner-avatar {
+  display: flex;
+  width: 34rpx;
+  height: 34rpx;
+  align-items: center;
+  justify-content: center;
+  color: #f05e2b;
+  font-size: 17rpx;
+  font-weight: 700;
+  border-radius: 50%;
+  background: #ffeade;
+}
+
+.runner-text {
+  margin-left: 10rpx;
+  color: #7e685b;
+  font-size: 20rpx;
+}
+
+.runner-tag {
+  margin-left: auto;
+  color: #b19380;
+  font-size: 17rpx;
+}
+
+.order-card-foot {
+  display: flex;
+  margin-top: 20rpx;
+  padding-top: 17rpx;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1rpx solid #f0f2f5;
+}
+
+.expected-time {
+  color: #9ba3af;
+  font-size: 19rpx;
+}
+
+.foot-right {
+  display: flex;
+  align-items: center;
+}
+
+.order-price {
+  color: #263243;
+  font-size: 29rpx;
+  font-weight: 750;
+}
+
+.price-currency {
+  margin-right: 2rpx;
+  font-size: 20rpx;
+}
+
+.detail-arrow {
+  margin-left: 11rpx;
+  color: #bcc2cb;
+  font-size: 32rpx;
+}
+
+.orders-page .empty-block {
+  margin-top: 8rpx;
+  border: 1rpx solid #edf0f4;
+  border-radius: 30rpx;
+  background: #ffffff;
+}

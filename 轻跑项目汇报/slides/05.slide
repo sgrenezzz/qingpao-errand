@@ -1,0 +1,70 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>05</Text>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', width: '100%', height: 600 }}>
+        <Box style={{ width: 360, height: 600, background: '#20364F', padding: 32, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 13, color: '#D9C3A9', letterSpacing: 2 }}>TECH STACK</Text>
+                <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFF7F0', marginTop: 14, lineHeight: 1.25 }}>技术选型</Text>
+                <Text style={{ fontSize: 17, color: '#B9C9DA', marginTop: 12, lineHeight: 1.6 }}>选型只看三条：依赖少、能跑通、后面接得上。</Text>
+            </Box>
+            <Box style={{ gap: 16 }}>
+                <Text style={{ fontSize: 16, color: '#D3DFEC', lineHeight: 1.6 }}>· 不上框架，直接用微信原生</Text>
+                <Text style={{ fontSize: 16, color: '#D3DFEC', lineHeight: 1.6 }}>· 不引第三方包，服务端零依赖</Text>
+                <Text style={{ fontSize: 16, color: '#D3DFEC', lineHeight: 1.6 }}>· 数据能切云端，也能本地离线跑</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ width: 800, paddingLeft: 40, height: 600 }}>
+            <Text style={{ fontSize: 15, color: '#5F7081' }}>层 / 选型 / 取舍理由</Text>
+            <Table
+                style={{ width: 760, height: 528, marginTop: 16 }}
+                defaultTextStyle={{ fontSize: 16, color: '#3E4A57', textAlign: 'left' }}
+                defaultCellStyle={{
+                    border: {
+                        left: { width: 0, color: '#FFFFFF' },
+                        right: { width: 0, color: '#FFFFFF' },
+                        top: { width: 1, color: '#D8E1EC' },
+                        bottom: { width: 1, color: '#D8E1EC' },
+                    },
+                    padding: { left: 16, right: 16, top: 10, bottom: 10 },
+                }}
+                cells={[
+                    [
+                        { text: '层', textStyle: { bold: true, color: '#FFF7F0' }, cellStyle: { background: { color: '#B4470F' } } },
+                        { text: '选型', textStyle: { bold: true, color: '#FFF7F0' }, cellStyle: { background: { color: '#B4470F' } } },
+                        { text: '为什么这么选', textStyle: { bold: true, color: '#FFF7F0' }, cellStyle: { background: { color: '#B4470F' } } },
+                    ],
+                    [
+                        { text: '小程序端', textStyle: { bold: true, color: '#1F2B36' } },
+                        '微信原生 WXML / WXSS / JS',
+                        '无框架依赖，包体小、审核稳',
+                    ],
+                    [
+                        { text: '登录与数据', textStyle: { bold: true, color: '#1F2B36' }, cellStyle: { background: { color: '#EDF2F9' } } },
+                        { text: 'WorkBuddy 云服务：云数据库 + 微信登录', cellStyle: { background: { color: '#EDF2F9' } } },
+                        { text: '免自建服务器，数据按人隔离', cellStyle: { background: { color: '#EDF2F9' } } },
+                    ],
+                    [
+                        { text: '管理后台', textStyle: { bold: true, color: '#1F2B36' } },
+                        '原生 JS 单页 + Node 24 内置 http',
+                        '零第三方依赖，一条命令启动',
+                    ],
+                    [
+                        { text: '存储', textStyle: { bold: true, color: '#1F2B36' }, cellStyle: { background: { color: '#EDF2F9' } } },
+                        { text: '云端 PostgreSQL / 本地 SQLite', cellStyle: { background: { color: '#EDF2F9' } } },
+                        { text: '演示可离线，联调不联网', cellStyle: { background: { color: '#EDF2F9' } } },
+                    ],
+                    [
+                        { text: '地图', textStyle: { bold: true, color: '#1F2B36' } },
+                        'wx.chooseLocation / openLocation',
+                        '微信原生能力，不引第三方 SDK',
+                    ],
+                ]}
+            />
+        </Box>
+    </Box>
+</Slide>

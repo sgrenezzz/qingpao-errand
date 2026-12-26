@@ -1,0 +1,17 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+
+    <Box style={{ width: '100%', height: 600, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 2.4 }}>PROJECT REPORT · 轻跑</Text>
+
+        <Box style={{ width: 900 }}>
+            <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#1F2B36', lineHeight: 1.12 }}>轻跑 · 同城跑腿</Text>
+            <Text style={{ fontSize: 24, color: '#3B5168', marginTop: 24, lineHeight: 1.5 }}>微信小程序收单 + 人工派单后台</Text>
+            <Text style={{ fontSize: 18, color: '#4E6072', marginTop: 12, lineHeight: 1.6 }}>一次 3-5 分钟的简要汇报：做了什么、用了什么、怎么和 AI 一起做出来</Text>
+        </Box>
+
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', width: '100%' }}>
+            <Text style={{ fontSize: 16, color: '#4E6072' }}>项目汇报 · 2026 年 12 月</Text>
+            <Text style={{ fontSize: 16, color: '#7C8C9C', letterSpacing: 1.6 }}>QINGPAO ERRAND</Text>
+        </Box>
+    </Box>
+</Slide>

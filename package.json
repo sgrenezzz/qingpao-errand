@@ -1,0 +1,20 @@
+{
+  "name": "qingpao-errand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "轻跑 · 同城跑腿微信小程序与人工派单后台",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node scripts/smoke-test.js",
+    "sync:deploy": "node scripts/sync-server-deploy.js",
+    "sync:admin": "node scripts/sync-admin-deploy.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655"
+  }
+}

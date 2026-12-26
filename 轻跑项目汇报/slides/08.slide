@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>08</Text>
+    </Box>
+
+    <Box style={{ width: '100%', height: 600 }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 1.6 }}>06 / 现场演示</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1F2B36', marginTop: 12, lineHeight: 1.2 }}>跑一遍：下单 → 派单 → 完成</Text>
+        <Text style={{ fontSize: 18, color: '#3E4A57', marginTop: 14, lineHeight: 1.6 }}>演示顺序：小程序提交一单，客服后台派单，回到小程序看状态变化。</Text>
+
+        <Box style={{ flexDirection: 'row', gap: 32, marginTop: 30, height: 388 }}>
+            <Box style={{ width: 688, height: 388, background: '#EDF2F9', border: '1px dashed #D9C3B2', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+                <Text style={{ fontSize: 20, color: '#5F7081' }}>贴主演示图</Text>
+                <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 10, textAlign: 'center', lineHeight: 1.6 }}>发布需求页：地图选点 + 报价卡片改价</Text>
+            </Box>
+
+            <Box style={{ width: 408, height: 388, justifyContent: 'space-between' }}>
+                <Box style={{ width: 408, height: 186, background: '#EDF2F9', border: '1px dashed #D9C3B2', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+                    <Text style={{ fontSize: 18, color: '#5F7081' }}>贴图 2</Text>
+                    <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 8, textAlign: 'center', lineHeight: 1.6 }}>后台工作台：待派单队列与派单</Text>
+                </Box>
+                <Box style={{ width: 408, height: 186, background: '#EDF2F9', border: '1px dashed #D9C3B2', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+                    <Text style={{ fontSize: 18, color: '#5F7081' }}>贴图 3</Text>
+                    <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 8, textAlign: 'center', lineHeight: 1.6 }}>订单详情：状态时间线与地图</Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Text style={{ fontSize: 15, color: '#5F7081', marginTop: 24 }}>框内已留出比例：主图 688×396，副图 408×190；截图按框裁好拖进来即可。</Text>
+    </Box>
+</Slide>

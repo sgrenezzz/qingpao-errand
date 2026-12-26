@@ -1,0 +1,13 @@
+{
+  "name": "qingpao-errand-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "轻跑 · 同城跑腿服务端（零第三方依赖）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

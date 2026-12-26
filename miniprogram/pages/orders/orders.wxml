@@ -1,0 +1,109 @@
+<view class="page orders-page">
+  <view class="orders-heading">
+    <view>
+      <view class="orders-title">我的订单</view>
+      <view class="orders-sub">每一次托付，都有迹可循</view>
+    </view>
+    <view class="refresh-hint">下拉刷新</view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-value summary-warning">{{stats.pending}}</text>
+      <text class="summary-label">待派单</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value summary-active">{{stats.active}}</text>
+      <text class="summary-label">进行中</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-value summary-success">{{stats.completed}}</text>
+      <text class="summary-label">已完成</text>
+    </view>
+  </view>
+
+  <scroll-view class="tab-scroller" scroll-x>
+    <view class="tabs">
+      <view
+        class="tab {{activeTab === item.key ? 'is-active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="switchTab"
+      >
+        <text>{{item.label}}</text>
+        <text class="tab-count" wx:if="{{item.count > 0}}">{{item.count}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="orders-loading" wx:if="{{loading}}">
+    <view class="order-skeleton skeleton" wx:for="{{[1, 2, 3]}}" wx:key="*this"></view>
+  </view>
+
+  <view class="error-card orders-error" wx:elif="{{error}}">
+    <view class="error-card-title">订单加载失败</view>
+    <view class="error-card-desc">{{error}}</view>
+    <button class="error-card-action" bindtap="retry" hover-class="btn-pressed">重新加载</button>
+  </view>
+
+  <block wx:elif="{{filteredOrders.length > 0}}">
+    <view
+      class="order-card"
+      wx:for="{{filteredOrders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+      hover-class="order-card-pressed"
+      hover-stay-time="70"
+    >
+      <view class="order-card-head">
+        <view class="service-lockup">
+          <view class="service-icon" style="background: {{item.serviceColor}};">{{item.serviceIcon}}</view>
+          <view class="service-copy">
+            <view class="service-name">{{item.serviceName}}</view>
+            <view class="service-time">{{item.createdAtRelative}} · {{item.orderNo}}</view>
+          </view>
+        </view>
+        <view class="status-badge status-{{item.statusTheme}}">{{item.statusLabel}}</view>
+      </view>
+
+      <view class="order-route">
+        <view class="route-row">
+          <view class="route-mark route-pick">取</view>
+          <text class="route-text">{{item.pickupAddress}}</text>
+        </view>
+        <view class="route-line"></view>
+        <view class="route-row">
+          <view class="route-mark route-deliver">送</view>
+          <text class="route-text">{{item.deliveryAddress}}</text>
+        </view>
+      </view>
+
+      <view class="runner-strip" wx:if="{{item.runnerName}}">
+        <view class="runner-avatar">跑</view>
+        <text class="runner-text">跑腿员 {{item.runnerName}}</text>
+        <text class="runner-tag">已接单</text>
+      </view>
+
+      <view class="order-card-foot">
+        <view class="foot-meta">
+          <text class="expected-time">{{item.expectedTime}}</text>
+        </view>
+        <view class="foot-right">
+          <text class="order-price"><text class="price-currency">¥</text>{{item.amountText}}</text>
+          <text class="detail-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty-block" wx:else>
+    <view class="empty-illustration">单</view>
+    <view class="empty-title">{{emptyTitle}}</view>
+    <view class="empty-desc">{{emptyDesc}}</view>
+    <button class="empty-action" bindtap="goHome" hover-class="btn-pressed">去逛逛服务</button>
+  </view>
+</view>

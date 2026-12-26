@@ -1,0 +1,144 @@
+<view class="page home-page">
+  <view class="home-intro">
+    <view class="intro-meta">
+      <text class="intro-greeting">{{greeting}}，欢迎回来</text>
+      <view class="online-pill">
+        <view class="online-dot"></view>
+        <text>在线接单中</text>
+      </view>
+    </view>
+    <view class="intro-title">今天，想让我们</view>
+    <view class="intro-title">帮你做点什么？</view>
+  </view>
+
+  <view class="hero-card">
+    <view class="hero-glow hero-glow-one"></view>
+    <view class="hero-glow hero-glow-two"></view>
+    <view class="hero-watermark">轻跑</view>
+    <view class="hero-copy">
+      <view class="hero-eyebrow">
+        <view class="hero-dot"></view>
+        <text>同城即时跑腿</text>
+      </view>
+      <view class="hero-title">你下单，<text class="hero-accent">我跑腿。</text></view>
+      <view class="hero-sub">最快 30 分钟响应 · 人工派单更放心</view>
+      <button class="hero-button" bindtap="goCreate" hover-class="btn-pressed">
+        <text>立即下单</text>
+        <text class="hero-button-arrow">→</text>
+      </button>
+    </view>
+    <view class="hero-art">
+      <view class="route-line"></view>
+      <view class="route-dot route-dot-start"></view>
+      <view class="route-dot route-dot-end"></view>
+      <view class="runner-badge">跑</view>
+      <view class="runner-shadow"></view>
+    </view>
+  </view>
+
+  <view class="section services-section">
+    <view class="section-head">
+      <view>
+        <view class="section-title">常用服务</view>
+        <view class="section-sub">选择一个服务，把需求交给我们</view>
+      </view>
+      <view class="section-side" wx:if="{{!loadingServices}}">{{serviceCountText || '服务不可用'}}</view>
+    </view>
+
+    <view class="service-grid" wx:if="{{loadingServices}}">
+      <view class="service-skeleton skeleton" wx:for="{{[1, 2, 3, 4]}}" wx:key="*this"></view>
+    </view>
+
+    <view class="error-card" wx:elif="{{serviceError}}">
+      <view class="error-card-title">服务列表加载失败</view>
+      <view class="error-card-desc">{{serviceError}}</view>
+      <button class="error-card-action" bindtap="loadServices" hover-class="btn-pressed">重新加载</button>
+    </view>
+
+    <view class="empty-block services-empty" wx:elif="{{!services.length}}">
+      <view class="empty-illustration">服</view>
+      <view class="empty-title">服务正在准备中</view>
+      <view class="empty-desc">客服正在整理服务项目，请稍后再来看看。</view>
+    </view>
+
+    <view class="service-grid" wx:else>
+      <view
+        class="service-card"
+        wx:for="{{services}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="chooseService"
+        hover-class="service-card-pressed"
+        hover-stay-time="80"
+      >
+        <view class="service-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+        <view class="service-icon" style="background: {{item.color}};">{{item.icon}}</view>
+        <view class="service-name">{{item.name}}</view>
+        <view class="service-sub">{{item.subtitle}}</view>
+        <view class="service-bottom">
+          <view class="service-price">
+            <text class="service-currency">¥</text>{{item.priceText}}<text class="service-unit">起</text>
+          </view>
+          <view class="service-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section process-card">
+    <view class="process-head">
+      <view>
+        <view class="section-title">三步，搞定</view>
+        <view class="section-sub">不用研究规则，把需求告诉我们就好</view>
+      </view>
+      <view class="process-mark">简单</view>
+    </view>
+    <view class="process-steps">
+      <view class="process-step">
+        <view class="step-number">01</view>
+        <view class="step-icon">选</view>
+        <view class="step-name">选择服务</view>
+        <view class="step-desc">按需挑选</view>
+      </view>
+      <view class="step-connector">
+        <view class="connector-dot"></view>
+      </view>
+      <view class="process-step">
+        <view class="step-number">02</view>
+        <view class="step-icon step-icon-blue">填</view>
+        <view class="step-name">填写需求</view>
+        <view class="step-desc">地址和时间</view>
+      </view>
+      <view class="step-connector">
+        <view class="connector-dot"></view>
+      </view>
+      <view class="process-step">
+        <view class="step-number">03</view>
+        <view class="step-icon step-icon-green">等</view>
+        <view class="step-name">等待跑腿</view>
+        <view class="step-desc">进度随时看</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="trust-card">
+    <view class="trust-ring trust-ring-one"></view>
+    <view class="trust-ring trust-ring-two"></view>
+    <view class="trust-top">
+      <view class="trust-title">每一单，都有人认真跟进</view>
+      <view class="trust-stamp">轻跑</view>
+    </view>
+    <view class="trust-desc">客服人工确认需求，专属跑腿员接单，服务进度随时可查。</view>
+    <view class="trust-chips">
+      <view class="trust-chip">人工派单</view>
+      <view class="trust-chip">全程跟进</view>
+      <view class="trust-chip">进度可查</view>
+    </view>
+    <button class="trust-action" bindtap="goOrders" hover-class="btn-pressed">
+      <text>查看我的订单</text>
+      <text class="trust-action-arrow">→</text>
+    </button>
+  </view>
+
+  <view class="home-footer">轻跑 · 让生活轻一点</view>
+</view>

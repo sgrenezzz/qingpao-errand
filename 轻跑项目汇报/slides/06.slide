@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', backgroundImage: 'url(assets/bg_page.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', padding: 60, fontFamily: "'Source Han Sans SC', 'Microsoft YaHei', sans-serif" }}>
+    <Box style={{ position: 'absolute', left: 60, top: 670, width: 1160, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>轻跑 · 同城跑腿 项目汇报</Text>
+        <Text style={{ fontSize: 14, color: '#1F2B36' }}>06</Text>
+    </Box>
+
+    <Box style={{ width: '100%', height: 600 }}>
+        <Text style={{ fontSize: 14, color: '#B4470F', letterSpacing: 1.6 }}>04 / 系统结构</Text>
+        <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1F2B36', marginTop: 12, lineHeight: 1.2 }}>数据怎么走：两条链路，一个待合并</Text>
+
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 36 }}>用户链路</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+            <Box style={{ width: 300, height: 128, background: '#EDF2F9', border: '1px solid #E6D8CB', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>微信小程序</Text>
+                <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>6 个页面，WXML / WXSS / JS</Text>
+            </Box>
+            <Text style={{ width: 46, fontSize: 24, color: '#7F92A8', textAlign: 'center' }}>→</Text>
+            <Box style={{ width: 260, height: 128, background: '#EDF2F9', border: '1px solid #E6D8CB', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>云 SDK</Text>
+                <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>Auth 换会话 · Database 读写</Text>
+            </Box>
+            <Text style={{ width: 46, fontSize: 24, color: '#7F92A8', textAlign: 'center' }}>→</Text>
+            <Box style={{ width: 360, height: 128, background: '#20364F', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFF7F0' }}>云数据库</Text>
+                <Text style={{ fontSize: 14, color: '#B9C9DA', marginTop: 8, lineHeight: 1.5 }}>services / orders，行级策略只给本人可见</Text>
+            </Box>
+            <Box style={{ flex: 1 }} />
+        </Box>
+
+        <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 32 }}>运营链路</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+            <Box style={{ width: 300, height: 128, background: '#EDF2F9', border: '1px solid #E6D8CB', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>浏览器后台</Text>
+                <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>原生 JS 单页，无构建</Text>
+            </Box>
+            <Text style={{ width: 46, fontSize: 24, color: '#7F92A8', textAlign: 'center' }}>→</Text>
+            <Box style={{ width: 260, height: 128, background: '#EDF2F9', border: '1px solid #E6D8CB', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>Node 24 服务端</Text>
+                <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>内置 http，零第三方依赖</Text>
+            </Box>
+            <Text style={{ width: 46, fontSize: 24, color: '#7F92A8', textAlign: 'center' }}>→</Text>
+            <Box style={{ width: 300, height: 128, background: '#EDF2F9', border: '1px solid #E6D8CB', borderRadius: 8, padding: 18 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1F2B36' }}>SQLite 数据库</Text>
+                <Text style={{ fontSize: 14, color: '#5F7081', marginTop: 8, lineHeight: 1.5 }}>单文件，随服务端一起起</Text>
+            </Box>
+            <Box style={{ flex: 1 }} />
+        </Box>
+
+        <Box style={{ marginTop: 36, flexDirection: 'row', gap: 20, alignItems: 'flex-start' }}>
+            <Text style={{ fontSize: 15, color: '#B4470F', fontWeight: 'bold', width: 60 }}>现状</Text>
+            <Text style={{ fontSize: 16, color: '#3E4A57', lineHeight: 1.7, width: 1000 }}>后台目前仍读本地 SQLite，与小程序里的云端订单不在同一个库。下一步把后台接到云数据库，两条链路合并成一条，客服就能直接看到小程序提交的单子。</Text>
+        </Box>
+    </Box>
+</Slide>
